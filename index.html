@@ -1483,7 +1483,7 @@ de:{t:'Beobachtungen',s:'Letzte ferngesteuerte Sitzung, Nacht vom {n}: roher Sta
   document.querySelectorAll('.oss[data-k="'+k+'"]').forEach(d=>{const l=d.closest('.lingua').dataset.l,t=OT[l]||OT.en,n=new Date(x.notte+'T12:00').toLocaleDateString(l);
    const v=[tel.nome,tel.ottica,tel.sensore,tel.scala+'″/px · '+tel.campo,tel.montatura,x.filtro,x.pose+' × '+x.esposizione+' s',hm(x.pose*x.esposizione/60),x.gain,
     x.temp_sensore!=null?x.temp_sensore.toFixed(1)+' °C':'–',ora(x.inizio,l),ora(x.aggiornato,l),x.hfr?(2*x.hfr*tel.scala).toFixed(1)+'″ (HFR '+x.hfr.toFixed(2)+' px)':'–',x.stelle??'–',
-    x.fondo!=null?x.fondo+' ADU (16 bit)':'–',tel.software];
+    x.fondo!=null?x.fondo+' ADU (bias '+(tel.bias_adu||'?')+')':'–',tel.software];
    d.innerHTML='<h3>'+t.t+(vivo?' · <span class="on">● '+t.on+'</span> <a href="https://dinobaldi.github.io/nottola-allsky/#live">'+t.v+'</a>':'')+'</h3><p class="ot">'+t.s.replace('{n}',n).replace('N.I.N.A.','<a href="'+RM+'">N.I.N.A.</a>')+'</p>'+
     '<div class="oc"><a href="'+LV+'osservazioni/'+k+'/stack.jpg" target="_blank"><img loading="lazy" src="'+LV+'osservazioni/'+k+'/stack.jpg?'+new Date(x.aggiornato).getTime()+'" alt=""></a><table>'+
     t.k.map((a,i)=>'<tr><td>'+a+'</td><td>'+v[i]+'</td></tr>').join('')+'</table></div>';d.hidden=false})}}catch(e){}})();
