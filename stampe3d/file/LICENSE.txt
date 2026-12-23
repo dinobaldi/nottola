@@ -1,0 +1,12 @@
+Seestar S50 printable parts - Dino Baldi, 2026 - https://dinobaldi.github.io/nottola/stampe3d/
+
+shade, ring, sight, clip and the two .3mf plates: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+Modified derivatives of:
+- SeeStar S50 Accessory Set by Lordwhiteley, CC BY-SA - https://www.thingiverse.com/thing:6752376
+- Seestar S50 Dew Shield by Jam_2016, CC BY - https://makerworld.com/it/models/1327541-seestar-s50-dew-shield
+- SeeStar S50 eye scope for use in scenery mode by Chalfontcrew, CC BY-SA - https://www.thingiverse.com/thing:6381926
+
+Polar cradle and its generator (separate model): CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/), non-commercial use only
+- clip derived from Seestar S50 power bank holder by mike99ca, CC BY-NC - https://makerworld.com/it/models/474331-seestar-s50-power-bank-holder
+
+Not a solar filter holder. Provided as is, not affiliated with ZWO or GoPro.
