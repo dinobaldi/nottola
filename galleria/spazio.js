@@ -6,34 +6,60 @@ function tela(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if
 function scritta(x,t,X,Y,c='#d8dee9',a='left',s=13){x.font=`${s}px -apple-system,Segoe UI,Roboto,sans-serif`;x.textAlign=a;x.lineWidth=4;x.strokeStyle='#05070bcc';x.strokeText(t,X,Y);x.fillStyle=c;x.fillText(t,X,Y)}
 function anima(da,a,ms,f){if(calma){f(a);return{}}const t0=performance.now(),id={};requestAnimationFrame(function p(t){if(id.stop)return;const u=Math.min(1,Math.max(0,(t-t0)/ms)),e=u*u*(3-2*u);f(da+(a-da)*e);if(u<1)requestAnimationFrame(p)});return id}
 
-/* mappa: proiezione stereografica centrata sulla foto, nord in alto, est a sinistra */
 const SPOSTA={Ori:[78,4.5],And:[4,33]};
-function mappa(cv,k,T){const S=CIELO.foto[k],q=D[k],[a0,d0]=S.c.map(v=>v*R),img=immagine(k),m=S.m,ui=T.ui;let s=0,corsa;
+/* orizzonte: tempo siderale, altezza e azimut (nord 0°, est 90°). Senza precessione né rifrazione: errore sotto mezzo grado */
+const giorni=t=>t/864e5+2440587.5-2451545,sider=(t,lon)=>(280.46061837+360.98564736629*giorni(t)+lon)*R;
+function orizz(ra,dec,t,q){const H=sider(t,q.lon)-ra*R,d=dec*R,f=q.lat*R,s=Math.sin(d)*Math.sin(f)+Math.cos(d)*Math.cos(f)*Math.cos(H);return[Math.asin(Math.max(-1,Math.min(1,s))),Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(f)-Math.cos(d)*Math.cos(H)*Math.sin(f))]}
+function sole(t,q){const n=giorni(t),g=(357.528+.9856003*n)*R,L=(280.46+.9856474*n+1.915*Math.sin(g)+.02*Math.sin(2*g))*R,e=23.439*R;return orizz(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R,Math.asin(Math.sin(e)*Math.sin(L))/R,t,q)[0]/R}
+/* luogo: Bivio di Cava Manara; per chi è in un fuso lontano, stessa latitudine e longitudine del suo fuso */
+const fuso=-Math.max(new Date(2026,0,1).getTimezoneOffset(),new Date(2026,6,1).getTimezoneOffset())/4,qui={lat:45.1,lon:9.1,tipo:'casa'};if(Math.abs(fuso-15)>25){qui.lon=fuso;qui.tipo='fuso'}
+/* momento proposto: adesso se è buio e l'oggetto è alto; se no il meglio della prossima sera; se no la prima sera utile */
+function momento(o){const ora=Date.now(),alt=t=>orizz(o[0],o[1],t,qui)[0]/R;if(sole(ora,qui)<-9&&alt(ora)>20)return ora;
+ for(let g=0;g<365;g+=g<1?1:7){let m=[-99,ora];const d=new Date(ora+g*864e5);d.setHours(g||new Date().getHours()<3?17:Math.max(17,new Date().getHours()),0,0,0);for(let t=d.getTime(),f=t+75e5*4;t<f;t+=9e5){if(t<ora||new Date(t).getHours()<12&&new Date(t).getHours()>0)continue;if(sole(t,qui)<-12){const a=alt(t);if(a>m[0])m=[a,t]}}if(m[0]>28)return m[1]}return ora}
+
+/* mappa: proiezione stereografica centrata sulla foto, con lo zenit in alto come si vede a occhio; barra della bussola sotto, altezza sul bordo */
+const BX=44,BY=46;
+function mappa(cv,k,T,quando){const S=CIELO.foto[k],q=D[k],[a0,d0]=S.c.map(v=>v*R),img=immagine(k),m=S.m,ui=T.ui;let s=0,corsa;
  const cosd=(a,d)=>Math.sin(d0)*Math.sin(d*R)+Math.cos(d0)*Math.cos(d*R)*Math.cos(a*R-a0),lim=Math.cos(62*R),su=CIELO.stelle.filter(v=>cosd(v[0],v[1])>lim),li=CIELO.linee.filter(l=>cosd(l[0],l[1])>lim&&cosd(l[2],l[3])>lim),no=CIELO.nomi.filter(c=>T.cost[c[0]]&&cosd(c[1],c[2])>lim);
- const pr=(a,d)=>{a=a*R-a0;d*=R;const k=2/(1+Math.sin(d0)*Math.sin(d)+Math.cos(d0)*Math.cos(d)*Math.cos(a));return[-k*Math.cos(d)*Math.sin(a)/R,-k*(Math.cos(d0)*Math.sin(d)-Math.sin(d0)*Math.cos(d)*Math.cos(a))/R]};
  const lato=Math.hypot(S.w*Math.hypot(m[0][0],m[1][0]),S.h*Math.hypot(m[0][1],m[1][1])),FINE=Math.max(1.5,lato*1.12),guida=v=>q.via.some(p=>Math.hypot((p[0]-v[0])*Math.cos(v[1]*R),p[1]-v[1])<.1),lontano=Math.max(...q.via.map(p=>Math.acos(Math.min(1,cosd(...p)))/R)),META=Math.log(Math.max(22,Math.min(45,lontano*2.5))/80)/Math.log(FINE/80);
- function dis(){const t=tela(cv);if(!t)return;const[x,w,h]=t,campo=80*Math.pow(FINE/80,s),K=Math.min(w,h)/campo,P=(a,d)=>{const p=pr(a,d);return[w/2+p[0]*K,h/2+p[1]*K]},dentro=(X,Y)=>X>-20&&X<w+20&&Y>-20&&Y<h+20;
+ const gradi=(v,d)=>v.toFixed(d).replace('.',ui.virgola)+'°',passo=(p,min)=>[.1,.2,.5,1,2,5,10,15,30,45].find(g=>g*p>=min)||90;
+ function dis(){const tl=tela(cv);if(!tl)return;const[x,W0,H0]=tl,w=W0-BX,h=H0-BY,t=quando(),[A0,Z0]=orizz(S.c[0],S.c[1],t,qui),campo=80*Math.pow(FINE/80,s),K=Math.min(w,h)/campo,sA=Math.sin(A0),cA=Math.cos(A0);
+  const PO=(al,az)=>{const b=az-Z0,k=2/(1+sA*Math.sin(al)+cA*Math.cos(al)*Math.cos(b));return[w/2+k*Math.cos(al)*Math.sin(b)/R*K,h/2-k*(cA*Math.sin(al)-sA*Math.cos(al)*Math.cos(b))/R*K]},P=(a,d)=>PO(...orizz(a,d,t,qui)),dentro=(X,Y)=>X>-20&&X<w+20&&Y>-20&&Y<h+20;
+  x.save();x.beginPath();x.rect(BX,0,w,h);x.clip();x.translate(BX,0);
   x.strokeStyle='#3d5a80';x.lineWidth=1;x.globalAlpha=Math.min(1,campo/6);x.beginPath();for(const l of li){x.moveTo(...P(l[0],l[1]));x.lineTo(...P(l[2],l[3]))}x.stroke();x.globalAlpha=1;
-  const f=Math.max(0,Math.min(1,(9-campo)/5));if(f&&pronta(img)){const j=K*S.w/img.naturalWidth;x.save();x.globalAlpha=f;x.transform(-m[0][0]*j,-m[1][0]*j,-m[0][1]*j,-m[1][1]*j,w/2,h/2);x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);x.restore()}
-  /* bussola: anello fisso con i punti cardinali, cerchi in gradi che si allargano con l'ingrandimento */
-  const RB=Math.min(w,h)/2-17,cerchi=[];x.lineWidth=1;for(const g of[.5,1,2,5,10,20,30]){const r=2*Math.tan(g*R/2)/R*K;if(r>24&&r<RB-8){x.globalAlpha=Math.min(1,(r-24)/20,(RB-8-r)/14);x.strokeStyle='#8a7a45';x.setLineDash([2,4]);x.beginPath();x.arc(w/2,h/2,r,0,7);x.stroke();if(x.globalAlpha>.5)cerchi.push([g,r])}}x.setLineDash([]);x.globalAlpha=1;
-  x.strokeStyle='#5b6675';x.beginPath();x.arc(w/2,h/2,RB,0,7);x.stroke();x.beginPath();for(let g=0;g<360;g+=10){const l=g%90?g%45?5:0:0,c=Math.sin(g*R),s=Math.cos(g*R);if(g%90&&l){x.moveTo(w/2+c*RB,h/2-s*RB);x.lineTo(w/2+c*(RB-l),h/2-s*(RB-l))}}x.stroke();
+  /* versori sullo schermo di un grado verso est e verso nord: servono a ruotare la foto */
+  const e=.01,pe=P(S.c[0]+e/Math.cos(d0),S.c[1]),pn=P(S.c[0],S.c[1]+e),eE=[(pe[0]-w/2)/e,(pe[1]-h/2)/e],eN=[(pn[0]-w/2)/e,(pn[1]-h/2)/e],col=i=>[eE[0]*m[0][i]+eN[0]*m[1][i],eE[1]*m[0][i]+eN[1]*m[1][i]],cx=col(0),cy=col(1);
+  const f=Math.max(0,Math.min(1,(9-campo)/5));if(f&&pronta(img)){const j=S.w/img.naturalWidth;x.save();x.globalAlpha=f;x.transform(cx[0]*j,cx[1]*j,cy[0]*j,cy[1]*j,w/2,h/2);x.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);x.restore()}
   const mg=campo>50?4.3:5.2;if(f<1){x.fillStyle='#fff';x.globalAlpha=1-f;for(const v of su){if(v[2]>mg)continue;const p=P(v[0],v[1]);if(!dentro(...p))continue;x.beginPath();x.arc(p[0],p[1],Math.max(.7,(5.6-v[2])*.62),0,7);x.fill()}x.globalAlpha=1}
+  const occ=[[0,h-46,campo>5?235:0,h]],metti=(n,X,Y,al,c,s)=>{x.font=`${s}px -apple-system,Segoe UI,Roboto,sans-serif`;const m=x.measureText(n).width,X0=al==='center'?X-m/2:al==='right'?X-m:X,z=[X0-3,Y-s,X0+m+3,Y+5];if(z[0]<0||z[2]>w||z[1]<0||z[3]>h||occ.some(o=>z[0]<o[2]&&z[2]>o[0]&&z[1]<o[3]&&z[3]>o[1]))return false;occ.push(z);scritta(x,n,X,Y,c,al,s);return true};
+  /* terra: fuori dal cerchio dell'orizzonte (o dentro, se l'oggetto è tramontato) */
+  if(Math.abs(A0)>1e-3){const gi=2*Math.tan(A0/2)/R*K,ss=2/Math.tan(A0/2)/R*K,r=Math.abs(gi+ss)/2,Y=h/2+(gi-ss)/2;if(r<4e5){x.beginPath();if(A0>0)x.rect(-10,-10,w+20,h+20);x.arc(w/2,Y,r,0,2*Math.PI);x.fillStyle='#1c2a1edd';x.fill('evenodd');x.beginPath();x.arc(w/2,Y,r,0,2*Math.PI);x.strokeStyle='#7fae86';x.lineWidth=1.5;x.stroke()}}
+  for(let i=0;i<8;i++){const p=PO(0,i*45*R);if(Math.cos(i*45*R-Z0)>-.2&&dentro(...p))metti(ui.punti[i],p[0],p[1]+17,'center','#a9d6b0',14)}
   const r0=Math.max(16,lato/2*K);
-  const occ=[[0,h-46,campo>5?235:0,h]],metti=(n,X,Y,al,col,s)=>{x.font=`${s}px -apple-system,Segoe UI,Roboto,sans-serif`;const m=x.measureText(n).width,X0=al==='center'?X-m/2:al==='right'?X-m:X,z=[X0-3,Y-s,X0+m+3,Y+5];if(z[0]<0||z[2]>w||z[1]<0||z[3]>h||occ.some(o=>z[0]<o[2]&&z[2]>o[0]&&z[1]<o[3]&&z[3]>o[1]))return false;occ.push(z);scritta(x,n,X,Y,col,al,s);return true};
-  ui.punti.forEach((n,i)=>{const a=i*45*R,X=w/2-Math.sin(a)*RB,Y=h/2-Math.cos(a)*RB,c=i%2===0;x.fillStyle='#05070b';x.beginPath();x.arc(X,Y,c?11:9,0,7);x.fill();scritta(x,n,X,Y+(c?6:4),i?c?'#fff':'#9aa5b1':'#ff6b6b','center',c?16:11);occ.push([X-12,Y-12,X+12,Y+12])});
-  {const v=2*RB/K,n=v>=10?Math.round(v):v.toFixed(1).replace('.',ui.virgola);metti(ui.cerchio.replace('{n}',n),10,20,'left','#f2c94c',13)}
   if(campo>12){occ.push([w/2-r0,h/2-r0,w/2+r0,h/2+r0]);metti(T.foto[k].nome,w/2,h/2-r0-8,'center','#ff9b9b',14)}
   if(campo>FINE*1.6)for(const v of su.filter(v=>T.stelle[v[3]]&&(guida(v)||v[3]!=='52 Cyg'||campo<30)).sort((a,b)=>guida(b)-guida(a)||a[2]-b[2])){const p=P(v[0],v[1]);if(!dentro(...p))continue;const n=T.stelle[v[3]],vic=Math.hypot(p[0]-w/2,p[1]-h/2)<r0+6;
    if(vic&&campo>12){metti(n,w/2+r0+7,p[1]-2,'left','#d8dee9',13)||metti(n,w/2+r0+7,h/2+r0+12,'left','#d8dee9',13);continue}metti(n,p[0]+8,p[1]+15,'left','#d8dee9',13)||metti(n,p[0]+8,p[1]-6,'left','#d8dee9',13)||metti(n,p[0]-8,p[1]+15,'right','#d8dee9',13)||metti(n,p[0]-8,p[1]-6,'right','#d8dee9',13)}
-  for(const[g,r]of cerchi){const t=String(g).replace('.',ui.virgola)+'°';for(const a of[62,118,-62,-118,30,150])if(metti(t,w/2+Math.sin(a*R)*r,h/2-Math.cos(a*R)*r+4,'center','#d9bf62',12))break}
   if(campo>20)for(const c of no){const p=P(...(SPOSTA[c[0]]||[c[1],c[2]]));for(const d of[0,-18,18,-34,34])if(Math.hypot((p[0]-w/2)*.6,p[1]+d-h/2)>r0+40&&metti(T.cost[c[0]].toUpperCase(),p[0],p[1]+d,'center','#7da7d9',11.5))break}
   if(campo>FINE*1.6){x.strokeStyle='#f2c94c';x.setLineDash([5,5]);x.lineWidth=1.5;x.beginPath();q.via.forEach((v,i)=>x[i?'lineTo':'moveTo'](...P(...v)));x.stroke();x.setLineDash([])}
-  const an=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>{const X=i*S.w/2,Y=j*S.h/2;return[w/2-(m[0][0]*X+m[0][1]*Y)*K,h/2-(m[1][0]*X+m[1][1]*Y)*K]});
+  const an=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[w/2+cx[0]*i*S.w/2+cy[0]*j*S.h/2,h/2+cx[1]*i*S.w/2+cy[1]*j*S.h/2]);
   x.strokeStyle='#ff6b6b';x.lineWidth=2;x.beginPath();an.forEach((p,i)=>x[i?'lineTo':'moveTo'](...p));x.closePath();x.stroke();
   if(campo>12){x.beginPath();x.arc(w/2,h/2,r0,0,7);x.stroke()}
-  if(campo<14){const r=LUNA/2*K,X=w-r-12,Y=r+12;if(pronta(fotoLuna))x.drawImage(fotoLuna,X-r,Y-r,2*r,2*r);else{x.fillStyle='#e6e2d6';x.beginPath();x.arc(X,Y,r,0,7);x.fill()}scritta(x,ui.luna,X,Y+r+17,'#e6e2d6','center')}
-  if(campo>5){const g=campo>18?[10,ui.pugno]:[1,ui.grado],l=g[0]*K;x.strokeStyle='#d8dee9';x.lineWidth=2;x.beginPath();x.moveTo(14,h-20);x.lineTo(14,h-14);x.lineTo(14+l,h-14);x.lineTo(14+l,h-20);x.stroke();scritta(x,g[1],14,h-27)}}
+  if(campo<14){const r=LUNA/2*K,rf=LUNA/2*Math.min(w,h)/FINE,z=K*FINE/Math.min(w,h),
+   /* angolo più lontano dalla foto a ingrandimento massimo, così la Luna non ci finisce sopra */
+   fuori=(X,Y)=>{const u=[cx,cy].map((c,i)=>{const n=Math.hypot(...c);return Math.max(0,Math.abs((X*c[0]+Y*c[1])/n)-n/z*(i?S.h:S.w)/2)});return Math.hypot(...u)},
+   [sx,sy]=[[1,-1],[-1,-1],[1,1],[-1,1]].map(([a,b])=>[a,b,fuori(a*(w/2-rf-12),b*(h/2-rf-(b>0?30:12)))]).reduce((m,v)=>v[2]>m[2]+3?v:m),X=sx>0?w-r-12:r+12,Y=sy<0?r+12:h-r-(campo>5?64:30);if(pronta(fotoLuna))x.drawImage(fotoLuna,X-r,Y-r,2*r,2*r);else{x.fillStyle='#e6e2d6';x.beginPath();x.arc(X,Y,r,0,7);x.fill()}scritta(x,ui.luna,X,Y+r+17,'#e6e2d6','center')}
+  if(campo>5){const g=campo>18?[10,ui.pugno]:[1,ui.grado],l=g[0]*K;x.strokeStyle='#d8dee9';x.lineWidth=2;x.beginPath();x.moveTo(14,h-20);x.lineTo(14,h-14);x.lineTo(14+l,h-14);x.lineTo(14+l,h-20);x.stroke();scritta(x,g[1],14,h-27)}
+  x.restore();
+  /* altezza sull'orizzonte, sul bordo sinistro: vale lungo la verticale della foto */
+  x.fillStyle='#111820';x.fillRect(0,0,BX,H0);x.fillRect(0,h,W0,BY);x.lineWidth=1;const al0=A0/R,az0=(Z0/R+360)%360,pa=passo(K,34),da=pa<1?1:0,yA=a=>h/2-2*Math.tan((a-al0)*R/2)/R*K;
+  for(let i=Math.ceil((al0-90)/pa);i*pa<al0+90;i++){const a=i*pa,Y=yA(a);if(a<-90||a>90||Y<8||Y>h-6)continue;const v=Math.abs(a)<1e-6;x.strokeStyle=v?'#7fae86':'#8b949e';x.beginPath();x.moveTo(BX-7,Y);x.lineTo(BX,Y);x.stroke();if(Math.abs(Y-h/2)>17)scritta(x,gradi(a,da),BX-9,Y+4,v?'#a9d6b0':'#aeb8c4','right',11.5)}
+  /* bussola: azimut lungo l'orizzontale della foto */
+  const yB=h,xZ=z=>{const b=(z-az0)*R,c=Math.cos(b)*cA;/* punto dell'orizzontale della foto con quell'azimut */const te=Math.atan2(Math.sin(b)*cA,Math.cos(b));return Math.abs(b)<Math.PI/2?BX+w/2+2*Math.tan(te/2)/R*K:null},pz=passo(K*cA,44),dz=pz<1?1:0;let ult=-99;
+  for(let i=Math.ceil((az0-89)/pz);i*pz<az0+89;i++){const z=i*pz,X=xZ(z);if(X===null||X<BX+4||X>W0-4)continue;const g=((z%360)+360)%360,c=Math.abs(g/45-Math.round(g/45))<1e-6;x.strokeStyle=c?'#f2c94c':'#8b949e';x.beginPath();x.moveTo(X,yB);x.lineTo(X,yB+(c?10:7));x.stroke();if(X>BX+14&&X<W0-14&&Math.abs(X-BX-w/2)>34&&X-ult>30){scritta(x,gradi(g,dz),X,yB+21,'#aeb8c4','center',11.5);ult=X}}
+  let car=[];for(let i=-8;i<16;i++){const X=xZ(i*45);if(X!==null&&X>BX+12&&X<W0-12)car.push([X,ui.punti[((i%8)+8)%8]])}
+  for(const[X,n]of car)if(Math.abs(X-BX-w/2)>34)scritta(x,n,X,yB+38,n===ui.punti[0]?'#ff6b6b':'#f2c94c','center',14);
+  x.fillStyle='#ff6b6b';x.beginPath();x.moveTo(BX+1,h/2);x.lineTo(BX-8,h/2-6);x.lineTo(BX-8,h/2+6);x.fill();scritta(x,gradi(al0,da),BX-10,h/2+5,'#ff9b9b','right',13);
+  const X=BX+w/2;x.beginPath();x.moveTo(X,yB-1);x.lineTo(X-6,yB+8);x.lineTo(X+6,yB+8);x.fill();scritta(x,gradi(az0,dz),X,yB+23,'#ff9b9b','center',14);scritta(x,ui.punti[Math.round(az0/45)%8],X,yB+39,'#ff9b9b','center',14)}
  img.fatti.push(dis);dis();return{dis,META,vai(v,f){if(corsa)corsa.stop=1;corsa=anima(s,v,2200,z=>{s=z;dis();f(z)})},set(v){if(corsa)corsa.stop=1;s=v;dis()}}}
 
 /* carte: Luna e mappa si creano solo quando servono */
@@ -44,7 +70,11 @@ document.querySelectorAll('.lingua main article').forEach((a,i)=>{const k=a.data
    u.onpointerdown=e=>{u.setPointerCapture(e.pointerId);g=[e.clientX,e.clientY,...dove()];e.preventDefault()};u.onpointermove=e=>{if(g)metti(g[2]+(e.clientX-g[0])/q.clientWidth*100,g[3]+(e.clientY-g[1])/q.clientHeight*100)};u.onpointerup=u.onpointercancel=()=>g=null;
    u.onkeydown=e=>{const z={ArrowLeft:[-3,0],ArrowRight:[3,0],ArrowUp:[0,-3],ArrowDown:[0,3]}[e.key];if(z){const p=dove();metti(p[0]+z[0],p[1]+z[1]);e.preventDefault()}};u.offsetWidth}
   const o=q.classList.toggle('on');bl.setAttribute('aria-pressed',o);$(bl,'span').textContent=o?T.ui.togli:T.ui.metti;u.tabIndex=o?0:-1;if(o){const b=q.getBoundingClientRect();if(b.top<-40)a.scrollIntoView({behavior:calma?'auto':'smooth'})}};
- let M;bd.onclick=()=>{const o=pan.hidden;pan.hidden=!o;bd.setAttribute('aria-expanded',o);if(!o)return;if(M)return M.dis();const r=$(pan,'input'),bs=[...pan.querySelectorAll('[data-s]')],segna=v=>bs.forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.s-v)<.02));M=mappa($(pan,'canvas'),k,T);mappe.push(M);bs[1].dataset.s=M.META.toFixed(3);r.oninput=()=>{M.set(+r.value);segna(+r.value)};bs.forEach(b=>b.onclick=()=>M.vai(+b.dataset.s,z=>{r.value=z;segna(z)}))}});
+ let M;bd.onclick=()=>{const o=pan.hidden;pan.hidden=!o;bd.setAttribute('aria-expanded',o);if(!o)return;if(M)return M.dis();const r=$(pan,'input[type=range]'),bs=[...pan.querySelectorAll('[data-s]')],segna=v=>bs.forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.s-v)<.02));const ogg=S.c,dt=$(pan,'.quando'),fr=$(pan,'.guarda'),due=n=>String(n).padStart(2,'0');let tq=momento(ogg);
+  const scrivi=()=>{const d=new Date(tq);dt.value=`${d.getFullYear()}-${due(d.getMonth()+1)}-${due(d.getDate())}T${due(d.getHours())}:${due(d.getMinutes())}`;const[al,az]=orizz(ogg[0],ogg[1],tq,qui).map(v=>v/R),z=(az+360)%360,pg=(Math.round(al/5)/2).toString().replace('.',T.ui.virgola),v={dir:T.ui.versi[Math.round(z/45)%8],az:Math.round(z)%360,alt:Math.round(al),p:pg};
+   fr.innerHTML=(al<0?T.ui.sotto:al>75?T.ui.testa:T.ui.guarda).replace(/\{(\w+)\}/g,(m,n)=>v[n])+(sole(tq,qui)>-9&&al>0?' '+T.ui.chiaro:'')+` <span class="nota">${T.ui.luogo[qui.tipo]}</span>`;if(M)M.dis()};
+  M=mappa($(pan,'canvas'),k,T,()=>tq);mappe.push(M);M.scrivi=scrivi;scrivi();dt.onchange=()=>{const v=new Date(dt.value).getTime();if(v){tq=v;scrivi()}};
+  pan.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const c=b.dataset.t;if(c==='ora')tq=Date.now();else if(c==='su')tq=momento(ogg);else if(c==='qui'){if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{qui.lat=p.coords.latitude;qui.lon=p.coords.longitude;qui.tipo='mia';mappe.forEach(m=>m.scrivi())},()=>{fr.append(' '+T.ui.negata)});return}else tq+=c*36e5;scrivi()});bs[1].dataset.s=M.META.toFixed(3);r.oninput=()=>{M.set(+r.value);segna(+r.value)};bs.forEach(b=>b.onclick=()=>M.vai(+b.dataset.s,z=>{r.value=z;segna(z)}))}});
 
 /* viaggio: vista dall'alto, Sole al centro, scala logaritmica. Una sola icona per il Velo e una per Cuore + Anima */
 const MINL=.004,MAXL=5e7,SCENE=[.004,24,6500,26000,190000,6.6e6,3.3e7],quota=L=>Math.log(L/MINL)/Math.log(MAXL/MINL),dir=(d,l)=>[-d*Math.sin(l*R),d*Math.cos(l*R)],DOPPI={NGC6960:'NGC6992',IC1848:'IC1805'};
