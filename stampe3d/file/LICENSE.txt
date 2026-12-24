@@ -1,6 +1,6 @@
 Seestar S50 printable parts - Dino Baldi, 2026 - https://dinobaldi.github.io/nottola/stampe3d/
 
-shade, ring, sight, clip and the two .3mf plates: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+shade, ring, sight, clip, front and rear caps and the three .3mf plates: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 Modified derivatives of:
 - SeeStar S50 Accessory Set by Lordwhiteley, CC BY-SA - https://www.thingiverse.com/thing:6752376
 - Seestar S50 Dew Shield by Jam_2016, CC BY - https://makerworld.com/it/models/1327541-seestar-s50-dew-shield
