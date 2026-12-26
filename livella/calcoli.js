@@ -104,18 +104,19 @@ var Calcoli = (function () {
     var m = mediaAngoli(lista);
     return Math.max.apply(null, lista.map(function (g) { return Math.abs(scarto(g - m)); }));
   }
+  // ovest = lettera dell'ovest: O in italiano, francese e spagnolo, W in inglese e tedesco (dove O e' l'est).
   // "45,07" / "45.07" / "45 4 12 S"; null se non valido.
-  function leggiCoordinata(testo, massimo) {
+  function leggiCoordinata(testo, massimo, ovest) {
     var t = String(testo).trim().toUpperCase().replace(/,/g, '.').replace(/[\u2212\u2013]/g, '-');
     var m = t.match(/^([+-]?)(\d+(?:\.\d+)?)(?:[°\s]+(\d+(?:\.\d+)?))?(?:['’′\s]+(\d+(?:\.\d+)?))?[°'’′"”″\s]*([NSEOW]?)$/);
     if (!m) return null;
-    var mi = m[3] ? +m[3] : 0, se = m[4] ? +m[4] : 0, lat = massimo === 90;
+    var mi = m[3] ? +m[3] : 0, se = m[4] ? +m[4] : 0, lat = massimo === 90, meno = ovest === 'W' ? 'SW' : 'SOW';
     if (mi >= 60 || se >= 60) return null;
     if (m[5] && (lat ? 'NS' : 'EOW').indexOf(m[5]) < 0) return null;
     if (m[1] && m[5]) return null;
     var v = +m[2] + mi / 60 + se / 3600;
     if (v > massimo) return null;
-    return (m[1] === '-' || (m[5] && 'SOW'.indexOf(m[5]) >= 0)) ? -v : v;
+    return (m[1] === '-' || (m[5] && meno.indexOf(m[5]) >= 0)) ? -v : v;
   }
 
   return {

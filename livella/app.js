@@ -10,6 +10,13 @@
     var letto = JSON.parse(localStorage.getItem(CHIAVE)) || {};
     Object.keys(m).forEach(function (k) { if (k in letto) m[k] = letto[k]; });
   } catch (e) { /* memoria non disponibile: si parte da zero */ }
+  var LS = Object.keys(TESTI), L = 'it';
+  function T(k, d) { return TESTI[L][k].replace(/\{(\w)\}/g, function (_, c) { return d[c]; }); }
+  function sceltaLingua() {
+    var l = location.hash.slice(1, 3);
+    if (LS.indexOf(l) < 0) { try { l = localStorage.getItem('lingua'); } catch (e) { l = null; } l = l || (navigator.language || 'it').slice(0, 2); }
+    return LS.indexOf(l) < 0 ? 'en' : l;
+  }
   function ricorda() { try { localStorage.setItem(CHIAVE, JSON.stringify(m)); } catch (e) { /* navigazione privata */ } }
 
   var passo = 1, attivo = false;
@@ -17,7 +24,7 @@
 
   function num(v, cifre) {
     var t = Math.abs(v).toFixed(cifre);
-    return (v < 0 && +t !== 0 ? '−' : '') + t.replace('.', ',');
+    return (v < 0 && +t !== 0 ? '−' : '') + t.replace('.', T('dec'));
   }
   function gradi(v, cifre) { return num(v, cifre) + '°'; }
   function testo(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
@@ -69,23 +76,24 @@
   }
 
   function avvia() {
-    testo('statoAvvio', 'Avvio…');
+    testo('statoAvvio', T('avvio'));
     var D = window.DeviceOrientationEvent, p;
-    if (!D) return fallito('Questo browser non dà accesso ai sensori. Aprila su un telefono.');
-    if (!window.isSecureContext) return fallito('I sensori funzionano solo da un indirizzo https.');
+    if (!D) return fallito('noSensori');
+    if (!window.isSecureContext) return fallito('noHttps');
     // Su iPhone va chiamata qui, direttamente nel tocco.
     try { p = D.requestPermission ? D.requestPermission(true) : Promise.resolve('granted'); } catch (e) { p = Promise.reject(e); }
     p.then(function (r) {
-      if (r !== 'granted') return fallito('Permesso negato. Chiudi la scheda, riapri la pagina e scegli «Consenti».');
+      if (r !== 'granted') return fallito('negato');
       window.addEventListener('deviceorientation', suOrientamento);
       window.addEventListener('deviceorientationabsolute', suAssoluto);
       setTimeout(function () {
-        if (!s.v) fallito('Non arrivano dati dai sensori. Serve un telefono; controlla anche i permessi del sito nel browser.');
+        if (!s.v) fallito('noDati');
       }, 2500);
       attivo = true; sveglio();
-    }).catch(function () { fallito('Il telefono non ha concesso i sensori. Riprova con il pulsante.'); });
+    }).catch(function () { fallito('noSensori2'); });
   }
-  function fallito(t) { attivo = false; $('avvio').hidden = false; testo('statoAvvio', t); }
+  var chiaveAvvio = 'avvio0';
+  function fallito(k) { attivo = false; $('avvio').hidden = false; chiaveAvvio = k; testo('statoAvvio', T(k)); }
   function sveglio() {
     if (attivo && navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').catch(function () {});
   }
@@ -126,7 +134,7 @@
     var so = screen.orientation ? screen.orientation.angle : (window.orientation || 0);
     $('telefono').setAttribute('transform', 'rotate(' + (-so) + ')');
     $('asse').setAttribute('transform', 'rotate(' + (-d) + ')');
-    testo('legendaAsse', (m.modo === 'leggio' ? 'asse del telescopio' : 'lato alto del telefono = asse'));
+    testo('legendaAsse', T(m.modo === 'leggio' ? 'asseTel' : 'latoAsse'));
 
     // Livella
     var ax = v && C.assi(v), latoLibero = m.modo === 'leggio' && polo && passo !== 1;
@@ -141,8 +149,8 @@
       testo('vLivella', '↔ ' + gradi(ex, 1) + '\n↕ ' + gradi(ey, 1));
       var serve = !(m.modo === 'base' && passo === 2);
       $('bolla').classList.toggle('debole', !serve);
-      testo('tLivella', !serve ? 'non serve in questo passo' : inPiano ? 'al centro' : Math.abs(ex) >= Math.abs(ey) ? (ex > 0 ? 'abbassa il lato destro' : 'abbassa il lato sinistro') : (ey > 0 ? 'abbassa il lato alto' : 'abbassa il lato basso'));
-    } else { testo('vLivella', '–'); testo('tLivella', attivo && s.v ? 'sensori fermi' : ''); }
+      testo('tLivella', !serve ? T('nonServe') : inPiano ? T('centro') : Math.abs(ex) >= Math.abs(ey) ? (ex > 0 ? T('giuDx') : T('giuSx')) : (ey > 0 ? T('giuAlto') : T('giuBasso')));
+    } else { testo('vLivella', '–'); testo('tLivella', attivo && s.v ? T('fermi') : ''); }
 
     // Bussola
     var piano = v ? C.inclinazionePiano(v) : 90, haH = v && s.h !== null && ora - s.th < 2000;
@@ -158,50 +166,50 @@
       }
     });
     $('stella').setAttribute('transform', 'rotate(' + ((polo ? polo.azimut : 0) - h).toFixed(1) + ') translate(0 -112)');
-    testo('hPolo', passo === 1 ? 'Bussola' : 'Polo');
+    testo('hPolo', T(passo === 1 ? 'hBussola' : 'hPolo'));
     $('asse').classList.toggle('debole', passo === 1);
     if (usabile && passo === 1) {
       testo('vPolo', gradi(Math.round(h) % 360, 0));
-      testo('tPolo', campoQui ? 'nord geografico' : 'nord magnetico');
+      testo('tPolo', T(campoQui ? 'nordGeo' : 'nordMag'));
     } else if (usabile && polo) {
       var asse = C.giro(h - d), manca = C.scarto(polo.azimut - asse), al = Math.abs(manca) <= SOGLIA.polo;
       testo('vPolo', gradi(Math.abs(manca), 0));
-      testo('tPolo', (al ? 'in direzione' : manca > 0 ? 'gira a destra ↻' : 'gira a sinistra ↺'));
+      testo('tPolo', T(al ? 'inDir' : manca > 0 ? 'destra' : 'sinistra'));
     } else {
       testo('vPolo', '–');
-      testo('tPolo', !v ? '' : !polo && passo !== 1 ? 'manca la posizione' : !haH ? 'bussola assente' : 'tieni il telefono in piano');
+      testo('tPolo', !v ? '' : !polo && passo !== 1 ? T('noPos') : !haH ? T('noBus') : T('inPiano'));
     }
-    if (haH && s.prec !== null && s.prec > SOGLIA.precisione) avvisi.push('Bussola poco precisa: il telefono dichiara ±' + Math.round(s.prec) + '°. Allontanati dal metallo e muovilo disegnando un otto.');
-    if (v && s.prec === -1) avvisi.push('Bussola non pronta: muovi il telefono disegnando un otto.');
-    else if (v && !haH) avvisi.push('Questo telefono o browser non fornisce una bussola assoluta. Livella e inclinazione funzionano lo stesso.');
+    if (haH && s.prec !== null && s.prec > SOGLIA.precisione) avvisi.push(T('aPrec', { a: Math.round(s.prec) + '°' }));
+    if (v && s.prec === -1) avvisi.push(T('aPronta'));
+    else if (v && !haH) avvisi.push(T('aAssente'));
     if (haH && s.storia.length >= 5 && C.dispersione(s.storia.map(function (q) { return q.k; })) > SOGLIA.disturbo)
-      avvisi.push('Bussola disturbata: non segue il giroscopio. Cerca metallo, motori o calamite vicini e aspetta qualche secondo.');
+      avvisi.push(T('aDisturbo'));
 
     // Altezza / inclinometro
-    testo('hAltezza', m.modo === 'base' && m.appoggio === 'piano' ? 'Piano base' : 'Altezza asse');
-    if (!polo) { testo('vAltezza', '–'); testo('tAltezza', 'manca la posizione'); }
+    testo('hAltezza', T(m.modo === 'base' && m.appoggio === 'piano' ? 'hPiano' : 'hAltezza'));
+    if (!polo) { testo('vAltezza', '–'); testo('tAltezza', T('noPos')); }
     else {
       var fine = m.modo === 'base' && m.appoggio === 'piano' ? polo.piano : polo.altezza, misura = null;
       if (v && passo !== 1 && m.modo === 'leggio') {
         misura = (m.latLeggio === null ? polo.altezza : Math.abs(m.latLeggio)) + Math.asin(Math.max(-1, Math.min(1, -Math.sin(rad) * v[0] + Math.cos(rad) * v[1]))) * 180 / Math.PI;
       } else if (v && passo === 2) misura = m.appoggio === 'piano' ? piano : C.inclinazioneLato(v);
-      if (misura === null) { testo('vAltezza', gradi(fine, 1)); testo('tAltezza', 'da raggiungere'); }
+      if (misura === null) { testo('vAltezza', gradi(fine, 1)); testo('tAltezza', T('daFare')); }
       else {
         var diff = fine - misura;
         testo('vAltezza', gradi(misura, 1));
-        testo('tAltezza', Math.abs(diff) <= SOGLIA.altezza ? 'giusta (' + gradi(fine, 1) + ')' : (diff > 0 ? 'alza' : 'abbassa') + ' fino a ' + gradi(fine, 1));
+        testo('tAltezza', Math.abs(diff) <= SOGLIA.altezza ? T('giusta', { a: gradi(fine, 1) }) : T(diff > 0 ? 'alza' : 'abbassa', { a: gradi(fine, 1) }));
       }
     }
     // Il piano della base si abbassa verso l'orizzontale quando l'asse sale: niente "alza".
     if (m.modo === 'base' && m.appoggio === 'piano' && passo === 2 && v && polo && Math.abs(polo.piano - piano) > SOGLIA.altezza)
-      testo('tAltezza', (polo.piano > piano ? 'inclina di più: ' : 'inclina di meno: ') + gradi(polo.piano, 1));
+      testo('tAltezza', T(polo.piano > piano ? 'piu' : 'meno', { a: gradi(polo.piano, 1) }));
 
     if (campoQui) {
       var anno = C.annoDecimale(new Date());
-      if (anno < WMM2025.epoca || anno >= WMM2025.fine) avvisi.push('Il modello magnetico vale dal 2025 al 2029: controlla la data del telefono o aggiorna la pagina.');
-      if (campoQui.H < 6000) avvisi.push('Qui il campo magnetico orizzontale è debole: vicino ai poli magnetici la bussola non è affidabile.');
+      if (anno < WMM2025.epoca || anno >= WMM2025.fine) avvisi.push(T('aModello'));
+      if (campoQui.H < 6000) avvisi.push(T('aPoli'));
     }
-    if (m.lat !== null && Math.abs(m.lat) < 20) avvisi.push('Sotto i 20° di latitudine l\'asse è quasi orizzontale: controlla che la base regga e non si ribalti.');
+    if (m.lat !== null && Math.abs(m.lat) < 20) avvisi.push(T('aBassa'));
     var chiave = avvisi.join('|'), box = $('avvisi');
     if (box.dataset.k !== chiave) {
       box.dataset.k = chiave; box.textContent = '';
@@ -212,14 +220,24 @@
 
   // ---------- comandi ----------
   function istruzione() {
-    var polo = m.lat === null ? null : C.polo(m.lat), leg = m.modo === 'leggio', dove = m.lat !== null && m.lat < 0 ? 'sud' : 'nord';
-    if (passo === 1) return 'Appoggia il telefono sul treppiede, senza telescopio. Regola le gambe finché la bolla è al centro.';
-    if (passo === 2 && leg) return 'Monta telescopio e leggio, con il telefono appoggiato e il lato alto verso la freccia. Inclina la base finché la bolla torna al centro.';
-    if (passo === 2) return (m.appoggio === 'piano' ? 'Appoggia il dorso del telefono sul piano inclinato della base' : 'Appoggia il lato lungo del telefono al corpo del telescopio, parallelo all\'asse') +
-      (polo ? '. Devi leggere ' + gradi(m.appoggio === 'piano' ? polo.piano : polo.altezza, 1) + '.' : '. Prima imposta la posizione.');
-    if (passo === 3 && leg) return 'Gira il treppiede finché la stella arriva sul triangolo: l\'asse guarda il ' + dove + ' geografico. Poi ricontrolla la bolla.';
-    if (passo === 3) return 'Tieni il telefono in piano, con il lato alto rivolto dove guarda l\'asse. Gira il treppiede finché la stella arriva sul triangolo: è il ' + dove + ' geografico.';
-    return 'Togli il telefono' + (leg ? ' e il leggio' : '') + '. Ora rifinisci con l\'allineamento polare nell\'app Seestar: questa pagina ti ha portato solo vicino.';
+    var polo = m.lat === null ? null : C.polo(m.lat), leg = m.modo === 'leggio', dove = T(m.lat !== null && m.lat < 0 ? 'sud' : 'nord'), piatto = m.appoggio === 'piano';
+    if (passo === 1) return T('i1');
+    if (passo === 2 && leg) return T('i2l');
+    if (passo === 2) return T(piatto ? 'i2p' : 'i2a') + ' ' + (polo ? T('leggere', { a: gradi(piatto ? polo.piano : polo.altezza, 1) }) : T('primaPos'));
+    if (passo === 3) return T(leg ? 'i3l' : 'i3b', { a: dove });
+    return T(leg ? 'i4l' : 'i4b');
+  }
+  function traduci() {
+    L = sceltaLingua(); $('lingua').value = L; document.documentElement.lang = L; document.title = T('titolo');
+    try { localStorage.setItem('lingua', L); } catch (e) { /* navigazione privata */ }
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = T(e.dataset.t); });
+    document.querySelectorAll('[data-p]').forEach(function (e) { e.placeholder = T(e.dataset.p); });
+    document.querySelectorAll('[data-a]').forEach(function (e) { e.setAttribute('aria-label', T(e.dataset.a)); });
+    document.querySelectorAll('[data-h]').forEach(function (e) { e.href = e.dataset.h + '#' + L; });
+    document.querySelectorAll('.cardine').forEach(function (e, i) { e.textContent = T('cardini')[i]; });
+    document.querySelector('link[rel=manifest]').href = 'manifest-' + L + '.webmanifest';
+    testo('statoAvvio', T(chiaveAvvio)); testo('rete', T(chiaveRete)); testo('erroreP', ''); testo('erroreL', '');
+    aggiorna(); statoTaratura();
   }
   function aggiorna() {
     var premi = function (sel, k, val) { document.querySelectorAll(sel).forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset[k] === String(val))); }); };
@@ -232,11 +250,11 @@
     $('notte').setAttribute('aria-pressed', String(m.notte));
     document.querySelector('meta[name=theme-color]').content = m.notte ? '#000000' : '#0d1117';
     campoQui = declinazione();
-    if (m.lat === null) testo('posizione', 'Non impostata: serve per il nord geografico e per l\'altezza del polo.');
+    if (m.lat === null) testo('posizione', T('pos0'));
     else {
       var p = C.polo(m.lat);
-      testo('posizione', gradi(Math.abs(m.lat), 2) + (m.lat < 0 ? ' S, ' : ' N, ') + gradi(Math.abs(m.lon), 2) + (m.lon < 0 ? ' O' : ' E') +
-        '. Asse: ' + gradi(p.altezza, 1) + ' sull\'orizzonte, cioè piano della base a ' + gradi(p.piano, 1) + '. Declinazione magnetica: ' + gradi(Math.abs(campoQui.D), 1) + (campoQui.D < 0 ? ' ovest.' : ' est.'));
+      testo('posizione', T('pos1', { a: gradi(Math.abs(m.lat), 2) + (m.lat < 0 ? ' S' : ' N'), b: gradi(Math.abs(m.lon), 2) + ' ' + (m.lon < 0 ? T('ovest') : T('cardini')[1]),
+        c: gradi(p.altezza, 1), d: gradi(p.piano, 1), e: gradi(Math.abs(campoQui.D), 1), f: T(campoQui.D < 0 ? 'ovestP' : 'est') }));
     }
     $('dimentica').hidden = m.lat === null;
     $('azzera').hidden = !m.z0;
@@ -246,14 +264,14 @@
   document.querySelectorAll('[data-passo]').forEach(function (b) { b.onclick = function () { passo = +b.dataset.passo; aggiorna(); }; });
   document.querySelectorAll('[data-appoggio]').forEach(function (b) { b.onclick = function () { m.appoggio = b.dataset.appoggio; aggiorna(); }; });
   $('notte').onclick = function () { m.notte = !m.notte; aggiorna(); };
-  $('avvia').onclick = avvia;
+  $('avvia').onclick = function () { chiaveAvvio = 'avvio0'; avvia(); };
 
   function posizione(lat, lon) { m.lat = Math.round(lat * 100) / 100; m.lon = Math.round(lon * 100) / 100; testo('erroreP', ''); aggiorna(); }
   $('gps').onclick = function () {
-    if (!navigator.geolocation) return testo('erroreP', 'GPS non disponibile: scrivi la posizione a mano.');
-    testo('erroreP', ''); testo('posizione', 'Cerco la posizione…');
+    if (!navigator.geolocation) return testo('erroreP', T('gpsNo'));
+    testo('erroreP', ''); testo('posizione', T('cerco'));
     navigator.geolocation.getCurrentPosition(function (p) { posizione(p.coords.latitude, p.coords.longitude); }, function (e) {
-      aggiorna(); testo('erroreP', e.code === 1 ? 'Permesso negato: scrivi la posizione a mano.' : 'Posizione non trovata. Riprova all\'aperto o scrivila a mano.');
+      aggiorna(); testo('erroreP', T(e.code === 1 ? 'gpsNeg' : 'gpsKo'));
     }, { enableHighAccuracy: true, timeout: 45000, maximumAge: 600000 });
   };
   $('aMano').onclick = function () {
@@ -261,9 +279,9 @@
     if (apri) { if (m.lat !== null) { $('lat').value = num(m.lat, 2); $('lon').value = num(m.lon, 2); } $('lat').focus(); }
   };
   $('salva').onclick = function () {
-    var a = C.leggiCoordinata($('lat').value, 90), o = C.leggiCoordinata($('lon').value, 180);
-    if (a === null) return testo('erroreP', 'Latitudine non valida. Esempio: 45,07 oppure 33,9 S.');
-    if (o === null) return testo('erroreP', 'Longitudine non valida. Esempio: 9,15 oppure 70,6 O.');
+    var a = C.leggiCoordinata($('lat').value, 90, T('ovest')), o = C.leggiCoordinata($('lon').value, 180, T('ovest'));
+    if (a === null) return testo('erroreP', T('eLat'));
+    if (o === null) return testo('erroreP', T('eLon'));
     posizione(a, o); $('modulo').hidden = true; $('aMano').setAttribute('aria-expanded', 'false');
   };
   $('dimentica').onclick = function () { m.lat = m.lon = null; aggiorna(); };
@@ -272,52 +290,53 @@
   $('verso').onchange = function () { m.verso = +this.value; aggiorna(); };
   if (m.latLeggio !== null) $('latLeggio').value = num(m.latLeggio, 1);
   $('latLeggio').onchange = function () {
-    var v = this.value.trim() ? C.leggiCoordinata(this.value, 90) : null;
-    if (this.value.trim() && v === null) return testo('erroreL', 'Latitudine del leggio non valida. Esempio: 45,1.');
+    var v = this.value.trim() ? C.leggiCoordinata(this.value, 90, T('ovest')) : null;
+    if (this.value.trim() && v === null) return testo('erroreL', T('eLeg'));
     testo('erroreL', ''); m.latLeggio = v; aggiorna();
   };
 
   // ---------- taratura ----------
-  var campioni = null, prima = null;
-  var INIZIO = 'Metti il telefono su un tavolo quasi in piano, segna il suo contorno e misura. Poi giralo di mezzo giro nello stesso posto e misura di nuovo. Se usi una custodia, tienila anche dopo.';
+  var campioni = null, prima = null, chiaveRete = 'rete0';
   function statoTaratura(t) {
-    testo('tTaratura', prima ? 'Ora gira il telefono di 180° nello stesso contorno, sempre con lo schermo in su.' : INIZIO);
-    testo('misura', prima ? 'Seconda misura' : 'Prima misura');
-    testo('eTaratura', t || (m.z0 ? 'Taratura attiva.' : ''));
+    testo('tTaratura', T(prima ? 'tar2' : 'tar1'));
+    testo('misura', T(prima ? 'mis2' : 'mis1'));
+    testo('eTaratura', t || (m.z0 ? T('tarSi') : ''));
   }
   $('misura').onclick = function () {
-    if (!attivo || !s.v) return statoTaratura('Prima avvia i sensori.');
+    if (!attivo || !s.v) return statoTaratura(T('tarAvvia'));
     if (campioni) return;
-    var b = this; b.disabled = true; testo('eTaratura', 'Non toccare il telefono…');
+    var b = this; b.disabled = true; testo('eTaratura', T('fermo'));
     // Mezzo secondo per far passare la scossa del tocco, poi due di misura.
     setTimeout(function () {
       campioni = [];
       setTimeout(function () {
         var c = campioni; campioni = null; b.disabled = false;
-        if (c.length < 10) return statoTaratura('Troppo pochi dati dal sensore: riprova.');
+        if (c.length < 10) return statoTaratura(T('pochi'));
         var media = C.normale(c.reduce(function (a, v) { return [a[0] + v[0], a[1] + v[1], a[2] + v[2]]; }, [0, 0, 0]));
         var mosso = c.some(function (v) { return Math.abs(C.assi(v).x - C.assi(media).x) > 0.5 || Math.abs(C.assi(v).y - C.assi(media).y) > 0.5; });
-        if (mosso) return statoTaratura('Il telefono si è mosso: ripeti la misura.');
-        if (media[2] < Math.cos(10 * Math.PI / 180)) return statoTaratura('Appoggio troppo inclinato: serve un piano quasi orizzontale, con lo schermo in su.');
+        if (mosso) return statoTaratura(T('mosso'));
+        if (media[2] < Math.cos(10 * Math.PI / 180)) return statoTaratura(T('storto'));
         if (!prima) { prima = { v: media, alfa: s.alfa }; return statoTaratura(); }
         if (prima.alfa !== null && s.alfa !== null && Math.abs(C.scarto(s.alfa - prima.alfa - 180)) > 20)
-          return statoTaratura('Non sembra mezzo giro: gira il telefono di 180° e ripeti la seconda misura.');
+          return statoTaratura(T('noGiro'));
         m.z0 = C.taratura(prima.v, media); prima = null; aggiorna();
         var e = C.assi(m.z0);
-        statoTaratura('Taratura salvata. Errore corretto: ↔ ' + gradi(e.x, 1) + ', ↕ ' + gradi(e.y, 1) + '. Per controllo gira ancora il telefono: i valori devono solo cambiare segno.');
+        statoTaratura(T('tarOk', { a: gradi(e.x, 1), b: gradi(e.y, 1) }));
       }, 2000);
     }, 500);
   };
-  $('azzera').onclick = function () { m.z0 = null; prima = null; aggiorna(); statoTaratura('Taratura tolta.'); };
+  $('azzera').onclick = function () { m.z0 = null; prima = null; aggiorna(); statoTaratura(T('tarNo')); };
 
   // ---------- senza rete ----------
+  function rete(k) { chiaveRete = k; testo('rete', T(k)); }
+  $('lingua').onchange = function () { history.replaceState(null, '', '#' + this.value); traduci(); };
+  window.addEventListener('hashchange', traduci);
+  traduci();
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; })
-      .then(function () { testo('rete', 'Pagina salvata: si apre anche senza rete.'); })
-      .catch(function () { testo('rete', 'Uso senza rete non disponibile in questo browser.'); });
-  } else testo('rete', 'Uso senza rete non disponibile in questo browser.');
+      .then(function () { rete('reteSi'); }).catch(function () { rete('reteNo'); });
+  } else rete('reteNo');
 
-  aggiorna(); statoTaratura();
   if (/[?&]simula/.test(location.search)) { var sc = document.createElement('script'); sc.src = 'simulatore.js'; document.body.appendChild(sc); }
   requestAnimationFrame(disegna);
 })();
