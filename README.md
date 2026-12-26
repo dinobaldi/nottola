@@ -4,16 +4,39 @@ Astrofotografia con lo smartscope **ZWO Seestar S50** da Cava Manara (PV). Sito 
 
 👉 **https://dinobaldi.github.io/nottola/**
 
-Sezioni:
-- **StackingWizard e AstroWizard vs Siril** – stessi dati grezzi di 20 oggetti elaborati con due catene diverse: https://dinobaldi.github.io/nottola/confronto/
-- **Tre pezzi da stampare per il Seestar S50** – paraluce per filtri da 2 pollici, mirino con attacchi e leggio polare generato alla propria latitudine: https://dinobaldi.github.io/nottola/stampe3d/
-- **Stazionamento polare: ti guida il telefono** – livella polare da aprire nel telefono (bolla, nord geografico, altezza dell'asse): articolo https://dinobaldi.github.io/nottola/polare/ e programma https://dinobaldi.github.io/nottola/livella/
+Le sezioni sono nello stesso ordine del sito.
+
+**Galleria e sistema solare**
+- **Galleria** – le foto finite, con tempo di stack, notti e software: https://dinobaldi.github.io/nottola/galleria/
+- **Il nostro sistema solare** – siti Apollo, macchie solari, eclissi e pianeti: https://dinobaldi.github.io/nottola/sistemasolare/
+
+**1. Riprendere**
+- **Stazionamento polare: ti guida il telefono** – articolo https://dinobaldi.github.io/nottola/polare/ e programma https://dinobaldi.github.io/nottola/livella/
+- **Controllare il Seestar S50 con N.I.N.A.** – https://dinobaldi.github.io/nottola/seestar-nina/ (script: https://github.com/dinobaldi/seestar-nina-remoto)
 - **Il filtro SV220 sul Seestar S50** – curve, misure e confronto con il filtro interno sulla Nebulosa Cuore: https://dinobaldi.github.io/nottola/sv220/
-- **Nelle foto c'è di più** – satelliti, stadi di razzo e asteroidi riconosciuti in 14.828 pose: https://dinobaldi.github.io/nottola/dipiu/ (programma: https://github.com/dinobaldi/seestar-dipiu)
+- **M 33: altazimutale o polare?** – https://dinobaldi.github.io/nottola/confronto/m33/
 - **PacMan: dare tempo al tempo** – quattro notti e 9 h 19 min su NGC 281: https://dinobaldi.github.io/nottola/pacman/
+
+**2. Elaborare**
+- **StackingWizard e AstroWizard, passo passo** – https://dinobaldi.github.io/nottola/wizard/
+- **Siril a mano, senza script** – https://dinobaldi.github.io/nottola/siril/
 - **Ritocchi finali con GIMP** – percorso guidato in otto passi, con foto di prova: https://dinobaldi.github.io/nottola/gimp/
+- **StackingWizard e AstroWizard vs Siril** – stessi dati grezzi di 29 oggetti elaborati con due catene diverse: https://dinobaldi.github.io/nottola/confronto/
+
+**3. Scoprire**
+- **Nelle foto c'è di più** – satelliti, stadi di razzo, asteroidi e aerei riconosciuti in 14.828 pose: https://dinobaldi.github.io/nottola/dipiu/ (programma: https://github.com/dinobaldi/seestar-dipiu)
+
+**4. Costruire**
+- **Tre pezzi da stampare per il Seestar S50** – paraluce per filtri da 2 pollici, mirino con attacchi e leggio polare: https://dinobaldi.github.io/nottola/stampe3d/
+- **Cupola per telescopio** – il progetto di Matteo: https://dinobaldi.github.io/cupola-telescopio/
+
+**5. Programmare**
+- **Il tuo primo script per lo smart telescope** – tre script da dieci righe spiegati a chi comincia con Python: https://dinobaldi.github.io/nottola/scripts/ (raccolta di 32 strumenti: https://github.com/dinobaldi/smart-telescope-scripts)
+
+**Memoria**
 - **Il vecchio sito del GAP** – il Gruppo Astrofili Pavese nel 2001-2002: https://dinobaldi.github.io/nottola/gap/ (copia storica: https://dinobaldi.github.io/gap-sito-storico/)
 - **L'eclissi del 1999 dal lago Balaton** – la totalità dell'11 agosto 1999 e il viaggio in Ungheria: https://dinobaldi.github.io/nottola/eclissi1999/
+
+**In diretta**
 - **All-sky in diretta** – https://dinobaldi.github.io/nottola-allsky/
-- **Telescopio in controllo remoto con N.I.N.A.** – https://github.com/dinobaldi/seestar-nina-remoto
 - **Osservazioni** – ultimo stack dal vivo per ogni oggetto, sulla pagina d'ingresso e sotto ogni oggetto del confronto
