@@ -13,6 +13,7 @@ Sezioni:
 - **PacMan: dare tempo al tempo** – quattro notti e 9 h 19 min su NGC 281: https://dinobaldi.github.io/nottola/pacman/
 - **Ritocchi finali con GIMP** – percorso guidato in otto passi, con foto di prova: https://dinobaldi.github.io/nottola/gimp/
 - **Il vecchio sito del GAP** – il Gruppo Astrofili Pavese nel 2001-2002: https://dinobaldi.github.io/nottola/gap/ (copia storica: https://dinobaldi.github.io/gap-sito-storico/)
+- **L'eclissi del 1999 dal lago Balaton** – la totalità dell'11 agosto 1999 e il viaggio in Ungheria: https://dinobaldi.github.io/nottola/eclissi1999/
 - **All-sky in diretta** – https://dinobaldi.github.io/nottola-allsky/
 - **Telescopio in controllo remoto con N.I.N.A.** – https://github.com/dinobaldi/seestar-nina-remoto
 - **Osservazioni** – ultimo stack dal vivo per ogni oggetto, sulla pagina d'ingresso e sotto ogni oggetto del confronto
