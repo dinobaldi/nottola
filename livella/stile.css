@@ -1,0 +1,31 @@
+:root{--fondo:#0d1117;--carta:#161b22;--testo:#d8dee9;--tenue:#9aa4b0;--riga:#30363d;--oro:#e3b341;--blu:#58a6ff;--bene:#56d364;--male:#ff938a;--su-oro:#111;color-scheme:dark}
+:root[data-notte]{--fondo:#000;--carta:#0d0000;--testo:#e02a1a;--tenue:#b3231a;--riga:#4a0a06;--oro:#f03020;--blu:#d02818;--bene:#ff3a28;--male:#ff3a28;--su-oro:#000}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:var(--fondo)}
+body{margin:0;background:var(--fondo);color:var(--testo);font:16px/1.4 -apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:20px;margin:0}h2{font-size:14px;margin:0;color:var(--tenue);font-weight:600}
+button,input,select{font:inherit;color:var(--testo);background:var(--carta);border:1px solid var(--riga);border-radius:8px;min-height:44px;padding:6px 12px;touch-action:manipulation}
+button{cursor:pointer}button[aria-pressed=true]{border-color:var(--oro);color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+button.primario{background:var(--oro);border-color:var(--oro);color:var(--su-oro);font-weight:600}
+:focus-visible{outline:2px solid var(--blu);outline-offset:2px}
+.scelta,.passi{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.passi{grid-template-columns:repeat(4,1fr)}
+.scelta button,.passi button{padding:4px;font-size:15px;line-height:1.2}
+#istruzione{margin:8px 0 0;min-height:4.2em}
+#quadro{position:relative;margin:4px auto 0;max-width:300px}#strumento{display:block;width:100%;height:auto}
+.ghiera{fill:none;stroke:var(--riga);stroke-width:2}.tacca{stroke:var(--tenue);stroke-width:1.5}.cardine{fill:var(--testo);font-size:19px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.vetro{fill:var(--carta);stroke:var(--riga);stroke-width:2}.croce{stroke:var(--riga);fill:none}.centro{fill:none;stroke:var(--tenue);stroke-width:2}
+.bolla{fill:var(--blu);opacity:.9}.bolla.bene{fill:var(--bene)}.stella{fill:var(--oro)}.asse{fill:none;stroke:var(--testo);stroke-width:3;stroke-linejoin:round}
+.debole{opacity:.25}
+#avvio{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;background:var(--fondo)}#avvio p{margin:10px 0 0;color:var(--tenue)}
+.legenda{text-align:center;color:var(--tenue);font-size:14px;margin:0 0 8px}.segno-stella{color:var(--oro)}.segno-asse{color:var(--testo)}
+.letture{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.letture section{display:flex;flex-direction:column;border:1px solid var(--riga);border-radius:8px;padding:8px 6px;text-align:center;min-width:0}.letture section.ora{border-color:var(--oro);box-shadow:inset 0 0 0 1px var(--oro)}
+.letture p{margin:2px 0 0;font-size:14px;line-height:1.25;min-height:2.5em}.letture .valore{font-size:23px;min-height:0;font-weight:600;min-height:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.letture .due{font-size:18px;line-height:1.25;white-space:pre-line}
+.avviso{border:1px solid var(--oro);border-radius:8px;padding:8px 12px;margin:8px 0 0}
+.riquadro button{margin:3px 0}.riquadro{border:1px solid var(--riga);border-radius:8px;padding:12px;margin-top:12px}.riquadro p{margin:6px 0}summary{min-height:28px;cursor:pointer;font-weight:600}
+label{display:block;margin:10px 0}input,select{display:block;width:100%;margin-top:4px}input::placeholder{color:var(--tenue);opacity:1}
+.nota{color:var(--tenue);font-size:14px}.errore{color:var(--male)}.errore:empty,#eTaratura:empty{display:none}ul{padding-left:20px;margin:8px 0}li{margin:6px 0}
+.simulatore{border-style:dashed}.simulatore input[type=range]{padding:0;accent-color:var(--oro)}.simulatore label{margin:4px 0}.simulatore input[type=checkbox]{display:inline-block;width:22px;min-height:22px;vertical-align:middle;margin:0 8px 0 0}
+a{color:var(--blu)}.tasto{display:inline-flex;align-items:center;min-height:44px;margin:3px 0;padding:6px 12px;border:1px solid var(--blu);border-radius:8px;text-decoration:none}

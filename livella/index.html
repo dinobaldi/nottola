@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Livella polare per smart telescope</title>
+<meta name="description" content="Livella, nord geografico e latitudine nella stessa schermata, per preparare uno smart telescope in montatura polare">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icona-180.png">
+<link rel="stylesheet" href="stile.css"></head>
+<body>
+<main>
+<header><h1>Livella polare</h1><button id="notte" aria-pressed="false">Notte rossa</button></header>
+
+<div class="scelta" role="group" aria-label="Come inclini il telescopio">
+  <button data-modo="leggio">Con il leggio stampato</button><button data-modo="base">Senza leggio</button>
+</div>
+<div class="passi" role="group" aria-label="Passi">
+  <button data-passo="1">1 Piano</button><button data-passo="2">2 Altezza</button><button data-passo="3">3 Polo</button><button data-passo="4">4 App</button>
+</div>
+<p id="istruzione" aria-live="polite"></p>
+<div id="appoggio" class="scelta piccola" role="group" aria-label="Come appoggi il telefono" hidden>
+  <button data-appoggio="piano">Dorso sul piano della base</button><button data-appoggio="lato">Lato lungo sull'asse</button>
+</div>
+
+<div id="quadro">
+  <svg id="strumento" viewBox="-160 -160 320 320" role="img" aria-label="Livella a bolla dentro la bussola">
+    <g id="telefono">
+      <circle r="140" class="ghiera"/>
+      <g id="rosa"></g>
+      <g id="asse"><path d="M0-138 20-98H-20Z" class="asse"/></g>
+      <path id="stella" class="stella" d="M0-14 3.6-4.6 13.3-4.3 5.7 1.8 8.2 11.3 0 5.8-8.2 11.3-5.7 1.8-13.3-4.3-3.6-4.6Z"/>
+      <circle r="84" class="vetro"/><path d="M-84 0H84M0-84V84" class="croce"/><circle r="17" class="centro"/>
+      <circle id="bolla" r="13" class="bolla"/>
+    </g>
+  </svg>
+  <div id="avvio"><button id="avvia" class="primario">Avvia i sensori</button><p id="statoAvvio">Il telefono può chiederti il permesso di usare movimento e bussola.</p></div>
+</div>
+<p class="legenda"><span class="segno-stella">★</span> polo celeste &nbsp; <span class="segno-asse">△</span> <span id="legendaAsse"></span></p>
+
+<div class="letture">
+  <section id="lLivella"><h2>Livella</h2><p class="valore due" id="vLivella">–</p><p id="tLivella"></p></section>
+  <section id="lPolo"><h2 id="hPolo">Polo</h2><p class="valore" id="vPolo">–</p><p id="tPolo"></p></section>
+  <section id="lAltezza"><h2 id="hAltezza">Altezza</h2><p class="valore" id="vAltezza">–</p><p id="tAltezza"></p></section>
+</div>
+<div id="avvisi" aria-live="polite"></div>
+
+<section class="riquadro"><h2>Posizione</h2>
+  <p id="posizione"></p>
+  <button id="gps">Usa il GPS</button> <button id="aMano" aria-expanded="false">Scrivi a mano</button> <button id="dimentica" hidden>Dimentica</button>
+  <div id="modulo" hidden>
+    <label>Latitudine <input id="lat" autocomplete="off" placeholder="45,07 oppure 33,9 S"></label>
+    <label>Longitudine <input id="lon" autocomplete="off" placeholder="9,15 oppure 70,6 O"></label>
+    <button id="salva" class="primario">Salva</button>
+  </div>
+  <p id="erroreP" class="errore" role="alert"></p>
+  <p class="nota">Il sud e l'ovest si scrivono con S e O, o con il segno meno. La posizione resta su questo telefono: la pagina non la invia a nessuno.</p>
+</section>
+
+<section class="riquadro"><h2>Il leggio</h2>
+  <p>È un pezzo di questo progetto, da stampare in 3D: tiene il telefono inclinato quanto la tua latitudine. Quando l'asse guarda il polo, il telefono è in piano.</p>
+  <p><a class="tasto" href="https://dinobaldi.github.io/nottola/stampe3d/generatore.html#it">Prepara il tuo leggio</a> <a class="tasto" href="https://dinobaldi.github.io/nottola/stampe3d/#it">Vedi com'è fatto</a></p>
+</section>
+
+<details class="riquadro" id="taratura"><summary>Taratura della livella</summary>
+  <p id="tTaratura"></p>
+  <button id="misura" class="primario">Prima misura</button> <button id="azzera">Togli la taratura</button>
+  <p id="eTaratura" role="status"></p>
+</details>
+
+<details class="riquadro" id="opzioni"><summary>Impostazioni del leggio</summary>
+  <label>Latitudine incisa sul leggio <input id="latLeggio" autocomplete="off" placeholder="come la tua"></label>
+  <p class="nota">Se osservi da un altro posto, la bolla tiene conto della differenza. Vuoto: il leggio è fatto per la tua latitudine.</p>
+  <p id="erroreL" class="errore" role="alert"></p>
+  <label>Con il leggio, il lato alto del telefono sta
+    <select id="verso"><option value="90">a destra dell'asse (come da istruzioni)</option><option value="-90">a sinistra dell'asse</option><option value="0">lungo l'asse</option></select></label>
+</details>
+
+<details class="riquadro"><summary>Prima di fidarti</summary>
+  <ul>
+    <li>È una partenza: l'allineamento polare si rifinisce nell'app Seestar.</li>
+    <li>La precisione di questa pagina non è ancora stata misurata. I decimali sono quello che dice il sensore, non una garanzia.</li>
+    <li>Metallo, motori, magneti, auto e custodie con calamita spostano la bussola. Confronta la direzione anche a un metro dal telescopio.</li>
+    <li>Dai i permessi e la posizione prima del buio: le finestre del telefono non diventano rosse.</li>
+    <li>Tieni sempre il telefono con una mano.</li>
+  </ul>
+</details>
+<p class="nota" id="rete">Uso senza rete: in preparazione…</p>
+<p class="nota">Versione di prova. Fa parte di <a href="https://dinobaldi.github.io/nottola/#it"><b>Nottola</b>, by Dino Baldi</a>: guide e foto con uno smart telescope.</p>
+<p class="nota">Testi e analisi by <b>Dino Baldi</b> · Declinazione: World Magnetic Model 2025 (NOAA/NCEI e BGS), calcolato sul telefono.</p>
+</main>
+<script src="wmm2025.js"></script><script src="calcoli.js"></script><script src="app.js"></script>
+</body></html>
