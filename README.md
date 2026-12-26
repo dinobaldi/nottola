@@ -7,7 +7,7 @@ Astrofotografia con lo smartscope **ZWO Seestar S50** da Cava Manara (PV). Sito 
 Sezioni:
 - **StackingWizard e AstroWizard vs Siril** – stessi dati grezzi di 20 oggetti elaborati con due catene diverse: https://dinobaldi.github.io/nottola/confronto/
 - **Tre pezzi da stampare per il Seestar S50** – paraluce per filtri da 2 pollici, mirino con attacchi e leggio polare generato alla propria latitudine: https://dinobaldi.github.io/nottola/stampe3d/
-- **Trova il polo prima delle stelle** – livella polare da aprire nel telefono (bolla, nord geografico, altezza dell'asse): articolo https://dinobaldi.github.io/nottola/polare/ e programma https://dinobaldi.github.io/nottola/livella/
+- **Stazionamento polare: ti guida il telefono** – livella polare da aprire nel telefono (bolla, nord geografico, altezza dell'asse): articolo https://dinobaldi.github.io/nottola/polare/ e programma https://dinobaldi.github.io/nottola/livella/
 - **Nelle foto c'è di più** – satelliti, stadi di razzo e asteroidi riconosciuti in 14.828 pose: https://dinobaldi.github.io/nottola/dipiu/ (programma: https://github.com/dinobaldi/seestar-dipiu)
 - **PacMan: dare tempo al tempo** – quattro notti e 9 h 19 min su NGC 281: https://dinobaldi.github.io/nottola/pacman/
 - **Ritocchi finali con GIMP** – percorso guidato in otto passi, con foto di prova: https://dinobaldi.github.io/nottola/gimp/
