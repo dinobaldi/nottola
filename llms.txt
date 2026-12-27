@@ -1,0 +1,60 @@
+# Nottola
+
+> Astrofotografia con lo smart telescope ZWO Seestar S50 da Cava Manara (Pavia, Italia), di Dino Baldi: guide di elaborazione (Siril, StackingWizard, AstroWizard, GIMP), confronti misurati, N.I.N.A., pezzi da stampare in 3D e programmi gratuiti. Pagine in italiano, inglese, francese, tedesco e spagnolo.
+
+Testi e analisi by Dino Baldi. / Text and analysis by Dino Baldi.
+
+## Pagine in italiano
+
+- [AstroWizard contro Siril – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/): Stessi file del Seestar S50, due elaborazioni completamente automatiche, nessun ritocco a mano. Cielo Bortle 7, misurato dai sub stessi: 18,5 mag/arcsec² senza Luna.…
+- [M 33: altazimutale o polare? – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/m33/): Approfondimento tecnico sulla Galassia del Triangolo. La stessa galassia è stata ripresa con lo stesso Seestar S50 in due serate di dicembre a tre giorni di distanza…
+- [Nelle foto c'è di più – Seestar S50](https://dinobaldi.github.io/nottola/dipiu/): Satelliti, razzi e asteroidi passati per caso davanti al telescopio
+- [L’eclissi del 1999 dal lago Balaton](https://dinobaldi.github.io/nottola/eclissi1999/): 11 agosto 1999: un prato in Ungheria, un teleobiettivo russo e una notte di due minuti
+- [Galleria – le foto migliori con il Seestar S50](https://dinobaldi.github.io/nottola/galleria/): Il meglio che sono riuscito a ottenere finora con uno ZWO Seestar S50 standard, dal Bivio di Cava Manara (PV), sotto un cielo di periferia.
+- [Il vecchio sito del GAP](https://dinobaldi.github.io/nottola/gap/): Pavia, 2001-2002: pellicola, colline e pagine web fatte in casa
+- [Ritocchi finali con GIMP – Seestar S50](https://dinobaldi.github.io/nottola/gimp/): Un percorso guidato, un menu alla volta, per chi vuole di più dal suo smart telescope
+- [Nottola – astrofotografia con il Seestar S50](https://dinobaldi.github.io/nottola/): Nottola: astrofotografia con lo ZWO Seestar S50 da Cava Manara (PV). Confronto AstroWizard vs Siril, all-sky in diretta, telescopio in remoto con N.I.N.A., osservazioni.
+- [Livella polare per smart telescope](https://dinobaldi.github.io/nottola/livella/): Livella, nord geografico e latitudine nella stessa schermata, per preparare uno smart telescope in montatura polare
+- [PacMan: dare tempo al tempo – NGC 281, Seestar S50](https://dinobaldi.github.io/nottola/pacman/): Quattro notti in un anno, 1.676 pose e una nebulosa che si mangia un puntino alla volta
+- [Stazionamento polare: ti guida il telefono](https://dinobaldi.github.io/nottola/polare/): Una web-app gratuita, senza installare niente: bolla, nord vero e altezza dell'asse nella stessa schermata
+- [Il tuo primo script per lo smart telescope](https://dinobaldi.github.io/nottola/scripts/): Trentadue piccoli programmi in Python spiegati a chi comincia: che cosa fanno, come leggerli, come scriverne uno tuo
+- [Controllare il Seestar S50 con N.I.N.A. – guida e confronto con l'app](https://dinobaldi.github.io/nottola/seestar-nina/): Come trasformare uno smart telescope in un telescopio da notte intera, e quanto ci si guadagna davvero: IC 434 e M 31 a confronto con l'app
+- [Siril a mano, senza script – Seestar S50](https://dinobaldi.github.io/nottola/siril/): La stessa notte, ma stavolta gli ingranaggi li giri tu: una finestra alla volta, sapendo che cosa fa
+- [Il nostro sistema solare – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/): Luna, Sole e pianeti con uno smart telescope: che cosa riesce benissimo, che cosa riesce così così e dove conviene cambiare strumento
+- [Dove sono atterrati – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/luna/): I sei atterraggi delle missioni Apollo, cercati uno per uno sulla mia foto della Luna piena
+- [Diciannove pixel di Giove – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/pianeti/): Perché il Seestar non è il telescopio giusto per i pianeti, che cosa riesce a mostrare lo stesso e che cosa usano quelli bravi
+- [Una macchia più grande della Terra – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/sole/): Il Sole con il Seestar: una macchia gigante a febbraio e un'eclissi al tramonto ad agosto
+- [Tre pezzi da stampare per il Seestar S50](https://dinobaldi.github.io/nottola/stampe3d/): Un paraluce che si sfila da solo, un mirino con gli attacchi e un leggio che trova il polo
+- [Hai un Seestar S50 Pro, S30 Pro o S30? Mi servono le tue prove](https://dinobaldi.github.io/nottola/stampe3d/pro/): Paraluce, tappi e leggio polare per i due Pro e per l'S30: li ho disegnati senza avere i telescopi
+- [Il filtro SV220 sul Seestar S50](https://dinobaldi.github.io/nottola/sv220/): Che cosa toglie, che cosa lascia e quando conviene: prova sulla Nebulosa Cuore
+- [StackingWizard e AstroWizard, passo passo – Seestar S50](https://dinobaldi.github.io/nottola/wizard/): Dalle centinaia di pose del tuo smart telescope alla foto finita, un pulsante alla volta
+
+## Pages in English
+
+- [AstroWizard vs Siril – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/en/): Same Seestar S50 files, two fully automatic processing pipelines, no manual touch-ups. Bortle 7 sky, measured from the subs themselves: 18.5 mag/arcsec² without the…
+- [M 33: alt-azimuth or equatorial? – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/m33/en/): A technical deep dive on the Triangulum Galaxy. The same galaxy was imaged with the same Seestar S50 on two December evenings three days apart: the first with the…
+- [There's more in the pictures – Seestar S50](https://dinobaldi.github.io/nottola/dipiu/en/): Satellites, rockets and asteroids that happened to pass in front of the telescope
+- [The 1999 eclipse from Lake Balaton](https://dinobaldi.github.io/nottola/eclissi1999/en/): 11 August 1999: a meadow in Hungary, a Russian telephoto lens and a two-minute night
+- [Gallery – my best pictures with the Seestar S50](https://dinobaldi.github.io/nottola/galleria/en/): The best I have managed so far with a standard ZWO Seestar S50, from Bivio di Cava Manara (Pavia, Italy), under a suburban sky.
+- [The old GAP website](https://dinobaldi.github.io/nottola/gap/en/): Pavia, 2001-2002: film, hills and home-made web pages
+- [Finishing touches with GIMP – Seestar S50](https://dinobaldi.github.io/nottola/gimp/en/): A guided path, one menu at a time, for anyone who wants more from their smart telescope
+- [Nottola – astrophotography with the Seestar S50](https://dinobaldi.github.io/nottola/en/): Astrophotography with a ZWO Seestar S50 from Cava Manara (Pavia, Italy), under a suburban sky (Bortle 7): processing, comparisons, live sky and telescope.
+- [Pac-Man: give it time – NGC 281, Seestar S50](https://dinobaldi.github.io/nottola/pacman/en/): Four nights in a year, 1,676 frames and a nebula that eats one dot at a time
+- [Polar alignment: let your phone guide you](https://dinobaldi.github.io/nottola/polare/en/): A free web app with nothing to install: bubble, true north and axis altitude on one screen
+- [Your first script for a smart telescope](https://dinobaldi.github.io/nottola/scripts/en/): Thirty-two small Python programs explained to beginners: what they do, how to read them, how to write your own
+- [Controlling the Seestar S50 with N.I.N.A. – guide and comparison with the app](https://dinobaldi.github.io/nottola/seestar-nina/en/): How to turn a smart telescope into an all-night telescope, and how much you really gain: IC 434 and M 31 compared with the app
+- [Siril by hand, no scripts – Seestar S50](https://dinobaldi.github.io/nottola/siril/en/): The same night, but this time you turn the gears: one window at a time, knowing what each one does
+- [Our solar system – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/en/): The Moon, the Sun and the planets with a smart telescope: what works beautifully, what works so-so, and where you are better off with a different instrument
+- [Where they landed – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/luna/en/): The six Apollo landings, tracked down one by one on my picture of the full Moon
+- [Nineteen pixels of Jupiter – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/pianeti/en/): Why the Seestar is not the right telescope for planets, what it can show you anyway, and what the experts use
+- [A sunspot bigger than the Earth – Seestar S50](https://dinobaldi.github.io/nottola/sistemasolare/sole/en/): The Sun with the Seestar: a giant sunspot group in February and an eclipse at sunset in August
+- [Three parts to print for the Seestar S50](https://dinobaldi.github.io/nottola/stampe3d/en/): A light shield that slips off by itself, a sight with mounts and a cradle that finds the pole
+- [Do you have a Seestar S50 Pro, S30 Pro or S30? I need your tests](https://dinobaldi.github.io/nottola/stampe3d/pro/en/): Light shield, caps and polar cradle for the two Pro models and the S30: I designed them without having the telescopes
+- [The SV220 filter on the Seestar S50](https://dinobaldi.github.io/nottola/sv220/en/): What it removes, what it keeps and when it pays off: a test on the Heart Nebula
+- [StackingWizard and AstroWizard, step by step – Seestar S50](https://dinobaldi.github.io/nottola/wizard/en/): From your smart telescope's hundreds of exposures to the finished photo, one button at a time
+
+## Altre lingue / Other languages
+
+- [Français](https://dinobaldi.github.io/nottola/fr/)
+- [Deutsch](https://dinobaldi.github.io/nottola/de/)
+- [Español](https://dinobaldi.github.io/nottola/es/)
