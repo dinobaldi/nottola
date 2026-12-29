@@ -28,6 +28,7 @@ Le sezioni sono nello stesso ordine del sito.
 
 **4. Costruire**
 - **Tre pezzi da stampare per il Seestar S50** – paraluce per filtri da 2 pollici, mirino con attacchi e leggio polare: https://dinobaldi.github.io/nottola/stampe3d/
+  Da scaricare su MakerWorld: [paraluce, mirino, clip e tappi](https://makerworld.com/en/models/3956930-self-releasing-dew-shield-set-for-seestar-s50) · [leggio polare](https://makerworld.com/en/models/3956947-polar-cradle-for-seestar-s50-iphone-12-pro-max)
 - **Cupola per telescopio** – il progetto di Matteo: https://dinobaldi.github.io/cupola-telescopio/
 
 **5. Programmare**
