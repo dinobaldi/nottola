@@ -17,6 +17,7 @@ Testi e analisi by Dino Baldi. / Text and analysis by Dino Baldi.
 - [Livella polare per smart telescope](https://dinobaldi.github.io/nottola/livella/): Livella, nord geografico e latitudine nella stessa schermata, per preparare uno smart telescope in montatura polare
 - [PacMan: dare tempo al tempo – NGC 281, Seestar S50](https://dinobaldi.github.io/nottola/pacman/): Quattro notti in un anno, 1.676 pose e una nebulosa che si mangia un puntino alla volta
 - [Stazionamento polare: ti guida il telefono](https://dinobaldi.github.io/nottola/polare/): Una web-app gratuita, senza installare niente: bolla, nord vero e altezza dell'asse nella stessa schermata
+- [Più pose o pose migliori?](https://dinobaldi.github.io/nottola/pose/): Nove minuti scelti bene separano le stelle del Trapezio meglio di un’ora e un quarto. Ma non bastano per tutto il resto.
 - [Il tuo primo script per lo smart telescope](https://dinobaldi.github.io/nottola/scripts/): Trentadue piccoli programmi in Python spiegati a chi comincia: che cosa fanno, come leggerli, come scriverne uno tuo
 - [Controllare il Seestar S50 con N.I.N.A. – guida e confronto con l'app](https://dinobaldi.github.io/nottola/seestar-nina/): Come trasformare uno smart telescope in un telescopio da notte intera, e quanto ci si guadagna davvero: IC 434 e M 31 a confronto con l'app
 - [Siril a mano, senza script – Seestar S50](https://dinobaldi.github.io/nottola/siril/): La stessa notte, ma stavolta gli ingranaggi li giri tu: una finestra alla volta, sapendo che cosa fa
@@ -41,6 +42,7 @@ Testi e analisi by Dino Baldi. / Text and analysis by Dino Baldi.
 - [Nottola – astrophotography with the Seestar S50](https://dinobaldi.github.io/nottola/en/): Astrophotography with a ZWO Seestar S50 from Cava Manara (Pavia, Italy), under a suburban sky (Bortle 7): processing, comparisons, live sky and telescope.
 - [Pac-Man: give it time – NGC 281, Seestar S50](https://dinobaldi.github.io/nottola/pacman/en/): Four nights in a year, 1,676 frames and a nebula that eats one dot at a time
 - [Polar alignment: let your phone guide you](https://dinobaldi.github.io/nottola/polare/en/): A free web app with nothing to install: bubble, true north and axis altitude on one screen
+- [More frames or better frames?](https://dinobaldi.github.io/nottola/pose/en/): Nine well-chosen minutes split the Trapezium stars better than an hour and a quarter. But they are not enough for everything else.
 - [Your first script for a smart telescope](https://dinobaldi.github.io/nottola/scripts/en/): Thirty-two small Python programs explained to beginners: what they do, how to read them, how to write your own
 - [Controlling the Seestar S50 with N.I.N.A. – guide and comparison with the app](https://dinobaldi.github.io/nottola/seestar-nina/en/): How to turn a smart telescope into an all-night telescope, and how much you really gain: IC 434 and M 31 compared with the app
 - [Siril by hand, no scripts – Seestar S50](https://dinobaldi.github.io/nottola/siril/en/): The same night, but this time you turn the gears: one window at a time, knowing what each one does
