@@ -10,6 +10,7 @@ Testi e analisi by Dino Baldi. / Text and analysis by Dino Baldi.
 - [M 33: altazimutale o polare? – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/m33/): Approfondimento tecnico sulla Galassia del Triangolo. La stessa galassia è stata ripresa con lo stesso Seestar S50 in due serate di dicembre a tre giorni di distanza…
 - [Nelle foto c'è di più – Seestar S50](https://dinobaldi.github.io/nottola/dipiu/): Satelliti, razzi e asteroidi passati per caso davanti al telescopio
 - [L’eclissi del 1999 dal lago Balaton](https://dinobaldi.github.io/nottola/eclissi1999/): 11 agosto 1999: un prato in Ungheria, un teleobiettivo russo e una notte di due minuti
+- [Quale filtro per quale oggetto](https://dinobaldi.github.io/nottola/filtri/): Che luce mandano nebulose e galassie, che cosa lascia passare uno smart telescope e che cosa serve davvero sotto il cielo della pianura
 - [Galleria – le foto migliori con il Seestar S50](https://dinobaldi.github.io/nottola/galleria/): Il meglio che sono riuscito a ottenere finora con uno ZWO Seestar S50 standard, dal Bivio di Cava Manara (PV), sotto un cielo di periferia.
 - [Il vecchio sito del GAP](https://dinobaldi.github.io/nottola/gap/): Pavia, 2001-2002: pellicola, colline e pagine web fatte in casa
 - [Ritocchi finali con GIMP – Seestar S50](https://dinobaldi.github.io/nottola/gimp/): Un percorso guidato, un menu alla volta, per chi vuole di più dal suo smart telescope
@@ -36,6 +37,7 @@ Testi e analisi by Dino Baldi. / Text and analysis by Dino Baldi.
 - [M 33: alt-azimuth or equatorial? – Seestar S50 by Dino Baldi](https://dinobaldi.github.io/nottola/confronto/m33/en/): A technical deep dive on the Triangulum Galaxy. The same galaxy was imaged with the same Seestar S50 on two December evenings three days apart: the first with the…
 - [There's more in the pictures – Seestar S50](https://dinobaldi.github.io/nottola/dipiu/en/): Satellites, rockets and asteroids that happened to pass in front of the telescope
 - [The 1999 eclipse from Lake Balaton](https://dinobaldi.github.io/nottola/eclissi1999/en/): 11 August 1999: a meadow in Hungary, a Russian telephoto lens and a two-minute night
+- [Which filter for which object](https://dinobaldi.github.io/nottola/filtri/en/): What light nebulae and galaxies send us, what a smart telescope lets through, and what really helps under the sky of the Po plain
 - [Gallery – my best pictures with the Seestar S50](https://dinobaldi.github.io/nottola/galleria/en/): The best I have managed so far with a standard ZWO Seestar S50, from Bivio di Cava Manara (Pavia, Italy), under a suburban sky.
 - [The old GAP website](https://dinobaldi.github.io/nottola/gap/en/): Pavia, 2001-2002: film, hills and home-made web pages
 - [Finishing touches with GIMP – Seestar S50](https://dinobaldi.github.io/nottola/gimp/en/): A guided path, one menu at a time, for anyone who wants more from their smart telescope
