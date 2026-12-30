@@ -4,7 +4,7 @@ Astrofotografia con lo smartscope **ZWO Seestar S50** da Cava Manara (PV). Sito 
 
 👉 **https://dinobaldi.github.io/nottola/**
 
-Le sezioni sono nello stesso ordine del sito.
+Le sezioni e gli articoli sono nello stesso ordine del sito, che è anche l'ordine di lettura consigliato.
 
 **Galleria e sistema solare**
 - **Galleria** – le foto finite, con tempo di stack, notti e software: https://dinobaldi.github.io/nottola/galleria/
@@ -12,15 +12,17 @@ Le sezioni sono nello stesso ordine del sito.
 
 **1. Riprendere**
 - **Stazionamento polare: ti guida il telefono** – articolo https://dinobaldi.github.io/nottola/polare/ e programma https://dinobaldi.github.io/nottola/livella/
-- **Controllare il Seestar S50 con N.I.N.A.** – https://dinobaldi.github.io/nottola/seestar-nina/ (script: https://github.com/dinobaldi/seestar-nina-remoto)
-- **Il filtro SV220 sul Seestar S50** – curve, misure e confronto con il filtro interno sulla Nebulosa Cuore: https://dinobaldi.github.io/nottola/sv220/
 - **M 33: altazimutale o polare?** – https://dinobaldi.github.io/nottola/confronto/m33/
 - **PacMan: dare tempo al tempo** – quattro notti e 9 h 19 min su NGC 281: https://dinobaldi.github.io/nottola/pacman/
+- **Quale filtro per quale oggetto** – che luce mandano gli oggetti e quale filtro conviene: https://dinobaldi.github.io/nottola/filtri/
+- **Il filtro SV220 sul Seestar S50** – curve, misure e confronto con il filtro interno sulla Nebulosa Cuore: https://dinobaldi.github.io/nottola/sv220/
+- **Controllare il Seestar S50 con N.I.N.A.** – https://dinobaldi.github.io/nottola/seestar-nina/ (script: https://github.com/dinobaldi/seestar-nina-remoto)
 
 **2. Elaborare**
 - **StackingWizard e AstroWizard, passo passo** – https://dinobaldi.github.io/nottola/wizard/
 - **Siril a mano, senza script** – https://dinobaldi.github.io/nottola/siril/
 - **Ritocchi finali con GIMP** – percorso guidato in otto passi, con foto di prova: https://dinobaldi.github.io/nottola/gimp/
+- **Più pose o pose migliori?** – prova su 460 pose della Nebulosa di Orione: https://dinobaldi.github.io/nottola/pose/
 - **StackingWizard e AstroWizard vs Siril** – stessi dati grezzi di 29 oggetti elaborati con due catene diverse: https://dinobaldi.github.io/nottola/confronto/
 
 **3. Scoprire**
