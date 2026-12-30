@@ -33,7 +33,7 @@ Le sezioni e gli articoli sono nello stesso ordine del sito, che è anche l'ordi
 **6. Costruire**
 - **Tre pezzi da stampare per il Seestar S50** – paraluce per filtri da 2 pollici, mirino con attacchi e leggio polare: https://dinobaldi.github.io/nottola/stampe3d/
   Da scaricare su MakerWorld: [paraluce, mirino, clip e tappi](https://makerworld.com/en/models/3956930-self-releasing-dew-shield-set-for-seestar-s50) · [leggio polare](https://makerworld.com/en/models/3956947-polar-cradle-for-seestar-s50-iphone-12-pro-max)
-  Per altri modelli (beta, da provare): [set per S30](https://makerworld.com/en/models/3971841-magnetic-dew-shield-set-for-seestar-s30-beta) · [set per S30 Pro](https://makerworld.com/en/models/3973625-magnetic-dew-shield-set-for-seestar-s30-pro-beta) · [paraluce per S50 Pro](https://makerworld.com/en/models/3971886-magnetic-dew-shield-for-seestar-s50-pro-beta) · [tutti i pezzi e come mandare le prove](https://dinobaldi.github.io/nottola/stampe3d/pro/)
+  Per altri modelli (beta, da provare): [set per S30](https://makerworld.com/en/models/3971841-magnetic-dew-shield-set-for-seestar-s30-beta) · [set per S30 Pro](https://makerworld.com/en/models/3973625-magnetic-dew-shield-set-for-seestar-s30-pro-beta) · [set per S50 Pro](https://makerworld.com/en/models/3971886-magnetic-dew-shield-for-seestar-s50-pro-beta) · [tutti i pezzi e come mandare le prove](https://dinobaldi.github.io/nottola/stampe3d/pro/)
 - **Cupola per telescopio** – il progetto di Matteo: https://dinobaldi.github.io/cupola-telescopio/
 
 **7. Programmare**
