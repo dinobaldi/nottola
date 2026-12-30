@@ -1,6 +1,8 @@
 Seestar S50 Pro / S30 Pro / S30 printable parts - Dino Baldi, 2026 - https://dinobaldi.github.io/nottola/stampe3d/pro/
 
-UNTESTED: dimensions derived from other published parts, never printed or tried on a telescope.
+UNTESTED: dimensions derived from other published parts, never tried on a telescope.
+The S30 set and the S50 Pro shield (printed, beta) are on MakerWorld:
+https://makerworld.com/en/models/3971841 - https://makerworld.com/en/models/3971886
 All files: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
 Drawn from scratch; dimensions and some ideas from these CC BY-SA models on thingiverse.com:
 7429613 illigt, 7342818 WistowTbone, 7441131 cmahar3, 7419972 RightOnTarget1, 7370200 tlmxcpmpp, 7404758 Astro_Joe, 7412016 Jack73, 7411834 NikLangroudi, 7322662 ajbastien, 6984297 lifour, 6965293 cyberparra, 6891574 nn9l, 7277153 DaniSaez
